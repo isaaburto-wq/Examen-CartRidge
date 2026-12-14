@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="borderPanePrincipal" prefHeight="820.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.examencartridge.controller.CartridgeController">
+
+    <!-- ==================== ENCABEZADO SUPERIOR ==================== -->
+    <top>
+        <HBox fx:id="contenedorHeader" alignment="CENTER_LEFT" spacing="12.0"
+              style="-fx-background-color: #1e272e; -fx-border-color: #f1c40f; -fx-border-width: 0 0 3 0;">
+            <padding>
+                <Insets bottom="14.0" left="20.0" right="20.0" top="14.0"/>
+            </padding>
+            <children>
+                <Label fx:id="labelTitulo"
+                       text="CARTRIDGE — Catálogo Digital de Videojuegos"
+                       style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- ==================== PANEL IZQUIERDO: FICHA DEL VIDEOJUEGO ==================== -->
+    <left>
+        <ScrollPane fx:id="scrollPaneFormulario" fitToWidth="true" prefWidth="360.0"
+                    style="-fx-background-color: #f8f9fa; -fx-border-color: #dcdde1; -fx-border-width: 0 1 0 0;">
+            <content>
+                <VBox fx:id="contenedorFormulario" spacing="10.0">
+                    <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+                    </padding>
+                    <children>
+                        <Label fx:id="labelSubtituloFicha" text="Ficha del Videojuego"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2f3640;"/>
+
+                        <HBox fx:id="contenedorTipoJuego" alignment="CENTER_LEFT" spacing="10.0">
+                            <children>
+                                <Label fx:id="labelTipoJuego" text="Tipo:" prefWidth="70.0"
+                                       style="-fx-font-weight: bold;"/>
+                                <ComboBox fx:id="comboBoxTipo" prefWidth="230.0" promptText="Seleccione tipo"/>
+                            </children>
+                        </HBox>
+
+                        <VBox fx:id="contenedorFormComun" spacing="6.0"/>
+
+                        <Separator fx:id="separadorFormulario"/>
+
+                        <VBox fx:id="contenedorFormEspecifico" spacing="6.0"/>
+
+                        <HBox fx:id="contenedorRating" alignment="CENTER_LEFT" spacing="10.0">
+                            <children>
+                                <Label fx:id="labelValoracion" text="Valoración:" prefWidth="75.0"
+                                       style="-fx-font-weight: bold;"/>
+                            </children>
+                        </HBox>
+
+                        <Label fx:id="labelMensaje" wrapText="true"
+                               style="-fx-text-fill: #e84118; -fx-font-weight: bold;"/>
+
+                        <HBox fx:id="contenedorBotonesCrud" alignment="CENTER" spacing="8.0">
+                            <children>
+                                <Button fx:id="buttonRegistrar" text="Registrar" onAction="#registrarVideojuego"
+                                        style="-fx-background-color: #44bd32; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                <Button fx:id="buttonModificar" text="Modificar" onAction="#modificarVideojuego"
+                                        style="-fx-background-color: #0097e6; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                <Button fx:id="buttonEliminar" text="Eliminar" onAction="#eliminarVideojuego"
+                                        style="-fx-background-color: #e84118; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                <Button fx:id="buttonLimpiar" text="Limpiar" onAction="#limpiarFormulario"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
+    <!-- ==================== PANEL CENTRAL: PESTAÑAS CATÁLOGO Y COLECCIONES ==================== -->
+    <center>
+        <TabPane fx:id="tabPanePrincipal" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <!-- PESTAÑA 1: CATÁLOGO GENERAL -->
+                <Tab fx:id="tabCatalogo" text="Catálogo de Videojuegos">
+                    <content>
+                        <VBox fx:id="contenedorCatalogo" spacing="10.0">
+                            <padding>
+                                <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+                            </padding>
+                            <children>
+                                <HBox fx:id="contenedorBusquedaFiltros" alignment="CENTER_LEFT" spacing="8.0">
+                                    <children>
+                                        <Label fx:id="labelBuscarCodigo" text="Buscar:"/>
+                                        <TextField fx:id="textFieldBuscarCodigo" prefWidth="115.0" promptText="Código o título"
+                                                   onAction="#buscarVideojuego"/>
+                                        <Button fx:id="buttonBuscar" text="Buscar" onAction="#buscarVideojuego"/>
+
+                                        <Label fx:id="labelFiltroTipo" text="Tipo:"/>
+                                        <ComboBox fx:id="comboBoxFiltroTipo" prefWidth="125.0"/>
+
+                                        <Label fx:id="labelFiltroPlataforma" text="Plataformas:"/>
+                                        <HBox fx:id="contenedorFiltroPlataforma" alignment="CENTER_LEFT"/>
+
+                                        <Label fx:id="labelFiltroEstado" text="Estados:"/>
+                                        <HBox fx:id="contenedorFiltroEstado" alignment="CENTER_LEFT"/>
+
+                                        <Button fx:id="buttonMostrarTodos" text="Mostrar todos" onAction="#listarTodos"/>
+                                    </children>
+                                </HBox>
+
+                                <TableView fx:id="tableViewVideojuegos" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colCodigo" prefWidth="95.0" text="Código"/>
+                                        <TableColumn fx:id="colTitulo" prefWidth="160.0" text="Título"/>
+                                        <TableColumn fx:id="colTipo" prefWidth="95.0" text="Tipo"/>
+                                        <TableColumn fx:id="colPlataforma" prefWidth="95.0" text="Plataforma"/>
+                                        <TableColumn fx:id="colDesarrollador" prefWidth="120.0" text="Desarrollador"/>
+                                        <TableColumn fx:id="colFecha" prefWidth="95.0" text="Lanzamiento"/>
+                                        <TableColumn fx:id="colTiempo" prefWidth="70.0" text="Minutos"/>
+                                        <TableColumn fx:id="colValoracion" prefWidth="70.0" text="Estrellas"/>
+                                        <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado"/>
+                                        <TableColumn fx:id="colDetallePropio" prefWidth="140.0" text="Detalle Propio"/>
+                                        <TableColumn fx:id="colValorEstimado" prefWidth="105.0" text="Valor Estimado"/>
+                                    </columns>
+                                </TableView>
+
+                                <HBox fx:id="contenedorDetalleLicencia" alignment="CENTER_LEFT" spacing="8.0"
+                                      style="-fx-background-color: #f1f2f6; -fx-padding: 8; -fx-background-radius: 4;">
+                                    <children>
+                                        <Label fx:id="labelTituloLicencia" text="Detalle de Licencia:"
+                                               style="-fx-font-weight: bold;"/>
+                                        <Label fx:id="labelDetalleLicencia"
+                                               text="Seleccione un videojuego para ver su licencia."/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <!-- PESTAÑA 2: COLECCIONES -->
+                <Tab fx:id="tabColecciones" text="Colecciones (Máx. 10 por lista)">
+                    <content>
+                        <VBox fx:id="contenedorColecciones" spacing="10.0">
+                            <padding>
+                                <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+                            </padding>
+                            <children>
+                                <HBox fx:id="contenedorCrearColeccion" alignment="CENTER_LEFT" spacing="8.0">
+                                    <children>
+                                        <Label fx:id="labelNuevaColeccion" text="Nueva colección:"/>
+                                        <TextField fx:id="textFieldNombreColeccion" prefWidth="170.0" promptText="Nombre"/>
+                                        <TextField fx:id="textFieldDescColeccion" prefWidth="230.0" promptText="Descripción"/>
+                                        <Button fx:id="buttonCrearColeccion" text="Crear Colección" onAction="#crearColeccion"/>
+                                    </children>
+                                </HBox>
+
+                                <HBox fx:id="contenedorGestionColeccion" alignment="CENTER_LEFT" spacing="8.0">
+                                    <children>
+                                        <Label fx:id="labelColeccionActiva" text="Colección:"/>
+                                        <ComboBox fx:id="comboBoxColecciones" prefWidth="180.0"/>
+
+                                        <Label fx:id="labelJuegoParaColeccion" text="Videojuego:"/>
+                                        <ComboBox fx:id="comboBoxJuegoParaColeccion" prefWidth="210.0"/>
+
+                                        <Button fx:id="buttonAgregarAColeccion" text="Agregar a Colección"
+                                                onAction="#agregarJuegoAColeccion"/>
+                                        <Button fx:id="buttonQuitarDeColeccion" text="Quitar Seleccionado"
+                                                onAction="#quitarJuegoDeColeccion"/>
+                                    </children>
+                                </HBox>
+
+                                <TableView fx:id="tableViewColeccionJuegos" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colColCodigo" prefWidth="110.0" text="Código"/>
+                                        <TableColumn fx:id="colColTitulo" prefWidth="220.0" text="Título"/>
+                                        <TableColumn fx:id="colColPlataforma" prefWidth="130.0" text="Plataforma"/>
+                                        <TableColumn fx:id="colColEstado" prefWidth="120.0" text="Estado"/>
+                                        <TableColumn fx:id="colColValor" prefWidth="130.0" text="Valor Estimado"/>
+                                    </columns>
+                                </TableView>
+
+                                <HBox fx:id="contenedorResumenColeccion" alignment="CENTER_LEFT" spacing="25.0"
+                                      style="-fx-background-color: #f1f2f6; -fx-padding: 8; -fx-background-radius: 4;">
+                                    <children>
+                                        <Label fx:id="labelCupoColeccion" text="Juegos en colección: 0 / 10"
+                                               style="-fx-font-weight: bold;"/>
+                                        <Label fx:id="labelValorTotalColeccion" text="Valor total estimado: US$ 0.00"
+                                               style="-fx-font-weight: bold;"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+    <!-- ==================== BARRA INFERIOR (STATUSBAR) ==================== -->
+    <bottom>
+        <VBox fx:id="contenedorBottom"/>
+    </bottom>
+
+</BorderPane>
